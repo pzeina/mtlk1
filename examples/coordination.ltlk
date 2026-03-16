@@ -1,0 +1,23 @@
+// Multi-agent coordination example
+// Models a scenario where:
+// - Agent 0 is the coordinator
+// - Agent 1 and Agent 2 are workers
+// 
+// Properties:
+// 1. Eventually the coordinator knows the task is complete
+// 2. When coordinator knows completion, it's common knowledge
+// 3. If any worker knows its part is done, eventually coordinator knows
+
+// Property 1: Eventually coordinator knows task complete
+<> K0(task_complete)
+
+// Property 2: Common knowledge of completion
+C(task_complete) -> K0(task_complete) && K1(task_complete) && K2(task_complete)
+
+// Property 3: Knowledge propagation from workers to coordinator
+(K1(worker1_done) -> <> K0(worker1_done)) && 
+(K2(worker2_done) -> <> K0(worker2_done))
+
+// Combined: The full coordination property
+[] ((K0(task_complete) -> C(task_complete)) &&
+    (task_complete -> <> E(task_complete)))

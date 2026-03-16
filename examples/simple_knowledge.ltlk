@@ -1,0 +1,4 @@
+// Example LTLK formula: Two agents with knowledge properties
+// Agent 1 knows p and eventually agent 2 knows q
+
+K1(p) && <> K2(q)
